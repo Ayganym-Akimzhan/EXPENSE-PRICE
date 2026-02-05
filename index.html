@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense List</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+      body {
+        background-color: aliceblue;
+      }
+    </style>
+    <body class="min-h-screen flex flex-col justify-start items-center p-5">
+      <div class="container max-w-lg w-full flex flex-col gap-5">
+        <div class="text text-center">
+          <h1 class="text-black text-[40px]">Expense List</h1>
+          <p class="text-[20px]">Add what you spent</p>
+        </div>
+
+        <div
+          class="add shadow-xl/20 mt-5 flex flex-col p-5 gap-5 bg-white rounded-[10px]"
+        >
+          <p>Add expense ₸</p>
+          <form>
+            <label>Name:</label><br />
+            <input
+              type="text"
+              class="inputname border-black border-1 mt-2 w-full p-2 rounded-[5px]"
+              placeholder="type your name.."
+            />
+          </form>
+          <form>
+            <label>Amount:</label><br />
+            <input
+              type="number"
+              class="inputNumber border-black border-1 mt-2 w-full p-2 rounded-[5px]"
+              placeholder="type your price.."
+            />
+          </form>
+          <p class="error text-red-700 hidden">Please fill out all fields</p>
+          <button
+            class="bg-blue-500 w-full text-white py-3 rounded-[10px] hover:bg-blue-600"
+          >
+            Add
+          </button>
+        </div>
+        <div
+          class="totaldiv shadow-lg/20 bg-gray-100 h-15 text-center max-w-lg w-full rounded-[8px] py-2 border-2 border-gray-300"
+        >
+          <p class="text-[23px] font-medium">
+            Total : <span class="totaltext"></span> ₸
+          </p>
+        </div>
+        <div
+          class="Expenselist shadow-xl/20 flex flex-col gap-10 justify-start w-full bg-white h-auto shadow-xl/20 mt-5 p-5 rounded-[10px]"
+        >
+          <p>Expenses</p>
+          <div class="appear flex flex-col gap-5"></div>
+        </div>
+      </div>
+
+      <script>
+        const nameInput = document.querySelector(".inputname");
+        const priceInput = document.querySelector(".inputNumber");
+        const add = document.querySelector(".add");
+        const appear = document.querySelector(".appear");
+        const error = document.querySelector(".error");
+
+        const totalText = document.querySelector(".totaltext");
+        let total = 0;
+
+        add.addEventListener("click", function () {
+          const list = document.createElement("div");
+          const name = nameInput.value.trim();
+          const price = priceInput.value.trim();
+
+          if (name === "" || price === "") {
+            error.classList.remove("hidden");
+            return;
+          }
+
+          error.classList.add("hidden");
+          const givenNumber = Number(price);
+
+          total += givenNumber;
+          totalText.textContent = total;
+
+          list.innerHTML = `<div
+              class="list flex border-b bottom-1 pb-2 items-center justify-between"
+            >
+              <p class="nameResult text-[25px]">${name}</p>
+              <div class="info flex gap-5 items-center">
+                <p class="priceResult text-[20px]">${price} ₸</p>
+                <img class="close w-8 h-8" src="cancel.png" />
+              </div>
+            </div>`;
+
+          appear.appendChild(list);
+          const close = list.querySelector(".close");
+
+          close.addEventListener("click", function () {
+            appear.removeChild(list);
+
+            total -= givenNumber;
+            totalText.textContent = total;
+          });
+
+          nameInput.value = "";
+          priceInput.value = "";
+        });
+      </script>
+    </body>
+  </head>
+</html>
